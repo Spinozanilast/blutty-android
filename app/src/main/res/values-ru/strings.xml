@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Blutty</string>
+    <string name="poster_content_description">Blutty постер</string>
+    <string name="about_app">О приложении</string>
+    <string name="version_label">Версия</string>
+    <string name="about_blutty_label">Blutty о следующем:</string>
+    <string name="about_blutty_description">Дать вам визуальное уведомление о подключаемом Bluetooth устройстве (только для поддерживаемых устройств)</string>
+    <string name="creator_info_label">Найти разработчика</string>
+    <string name="app_references_label">Ссылки, связанные с приложением</string>
+    <string name="nav_home">Главная</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="nav_about">О приложении</string>
+    <string name="back_button_content_description">Назад</string>
+    <string name="headphones_icon_content_description">Иконка наушников</string>
+    <string name="watch_icon_content_description">Иконка часов</string>
+    <string name="fitness_trackers_icon_content_description">Иконка фитнес-трекеров</string>
+    <string name="android_icon_content_description">Иконка Android</string>
+    <string name="github_icon_content_description">Иконка Github</string>
+    <string name="browser_icon_content_description">Иконка браузера</string>
+    <string name="user_icon_content_description">Иконка пользователя</string>
+    <string name="telegram_icon_content_description">Иконка Telegram</string>
+</resources>

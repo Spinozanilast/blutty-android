@@ -5,16 +5,23 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
 import com.example.blutty.navigation.About
@@ -40,39 +47,55 @@ class HomeActivity : ComponentActivity() {
 
 data class BottomNavItem(
     val destination: Screen,
-    val iconResId: Int
+    val iconResId: Int,
+    val labelResId: Int
 )
 
 private val bottomNavItems = listOf(
-    BottomNavItem(Home,  R.drawable.home_24px),
-    BottomNavItem(Settings,  R.drawable.settings_24px),
-    BottomNavItem(About,  R.drawable.info_24px),
+    BottomNavItem(Home, R.drawable.house_icon, R.string.nav_home),
+    BottomNavItem(Settings, R.drawable.gear_icon, R.string.nav_settings),
+    BottomNavItem(About, R.drawable.info_icon, R.string.nav_about),
 )
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MainScreen() {
     val backStack = remember { mutableStateListOf<Screen>(Home) }
+    var currentScreen: Screen by remember { mutableStateOf(Home) }
 
     Scaffold(
         bottomBar = {
             NavigationBar {
                 bottomNavItems.forEach { item ->
                     NavigationBarItem(
-                        selected = backStack.lastOrNull() == item.destination,
+                        selected = currentScreen == item.destination,
                         onClick = {
+                            currentScreen = item.destination
                             backStack.clear()
                             backStack.add(item.destination)
                         },
                         icon = {
                             Icon(
                                 painter = painterResource(id = item.iconResId),
-                                contentDescription = item.destination.label
+                                contentDescription = stringResource(item.labelResId),
                             )
                         },
-                        label = { Text(item.destination.label) }
+                        label = { Text(stringResource(item.labelResId)) },
                     )
                 }
+
             }
+        },
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        stringResource(screenTitleResId(currentScreen)),
+                        style = MaterialTheme.typography.headlineLarge,
+                    )
+                },
+            )
+
         }
     ) { innerPadding ->
         NavDisplay(
@@ -89,4 +112,10 @@ fun MainScreen() {
             modifier = Modifier.padding(innerPadding)
         )
     }
+}
+
+private fun screenTitleResId(screen: Screen): Int = when (screen) {
+    is Home -> R.string.nav_home
+    is Settings -> R.string.nav_settings
+    is About -> R.string.about_app
 }

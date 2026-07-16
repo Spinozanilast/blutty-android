@@ -6,30 +6,35 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import com.example.blutty.R
 
-val bodyFontFamily = FontFamily(
-    Font(R.font.outfit_variable, FontWeight.Normal),
+val departureMonoFontFamily = FontFamily(
+    Font(R.font.departuremono, FontWeight.Normal),
 )
 
-val displayFontFamily = FontFamily(
+val rubikFontFamily = FontFamily(
+    Font(R.font.rubik_variable, FontWeight.Normal),
+)
+
+val pixelifyFontFamily = FontFamily(
     Font(R.font.pixelifysans_variable, FontWeight.Normal),
 )
+
 
 val baseline = Typography()
 
 val AppTypography = Typography(
-    displayLarge = baseline.displayLarge.copy(fontFamily = displayFontFamily),
-    displayMedium = baseline.displayMedium.copy(fontFamily = displayFontFamily),
-    displaySmall = baseline.displaySmall.copy(fontFamily = displayFontFamily),
-    headlineLarge = baseline.headlineLarge.copy(fontFamily = displayFontFamily),
-    headlineMedium = baseline.headlineMedium.copy(fontFamily = displayFontFamily),
-    headlineSmall = baseline.headlineSmall.copy(fontFamily = displayFontFamily),
-    titleLarge = baseline.titleLarge.copy(fontFamily = displayFontFamily),
-    titleMedium = baseline.titleMedium.copy(fontFamily = displayFontFamily),
-    titleSmall = baseline.titleSmall.copy(fontFamily = displayFontFamily),
-    bodyLarge = baseline.bodyLarge.copy(fontFamily = bodyFontFamily),
-    bodyMedium = baseline.bodyMedium.copy(fontFamily = bodyFontFamily),
-    bodySmall = baseline.bodySmall.copy(fontFamily = bodyFontFamily),
-    labelLarge = baseline.labelLarge.copy(fontFamily = bodyFontFamily),
-    labelMedium = baseline.labelMedium.copy(fontFamily = bodyFontFamily),
-    labelSmall = baseline.labelSmall.copy(fontFamily = bodyFontFamily),
+    displayLarge = baseline.displayLarge.copy(fontFamily = departureMonoFontFamily),
+    displayMedium = baseline.displayMedium.copy(fontFamily = departureMonoFontFamily),
+    displaySmall = baseline.displaySmall.copy(fontFamily = departureMonoFontFamily),
+    headlineLarge = baseline.headlineLarge.copy(fontFamily = departureMonoFontFamily),
+    headlineMedium = baseline.headlineMedium.copy(fontFamily = departureMonoFontFamily),
+    headlineSmall = baseline.headlineSmall.copy(fontFamily = departureMonoFontFamily),
+    titleLarge = baseline.titleLarge.copy(fontFamily = departureMonoFontFamily),
+    titleMedium = baseline.titleMedium.copy(fontFamily = departureMonoFontFamily),
+    titleSmall = baseline.titleSmall.copy(fontFamily = departureMonoFontFamily),
+    bodyLarge = baseline.bodyLarge.copy(fontFamily = rubikFontFamily),
+    bodyMedium = baseline.bodyMedium.copy(fontFamily = rubikFontFamily),
+    bodySmall = baseline.bodySmall.copy(fontFamily = rubikFontFamily),
+    labelLarge = baseline.labelLarge.copy(fontFamily = rubikFontFamily),
+    labelMedium = baseline.labelMedium.copy(fontFamily = rubikFontFamily),
+    labelSmall = baseline.labelSmall.copy(fontFamily = rubikFontFamily),
 )
